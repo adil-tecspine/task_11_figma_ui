@@ -12,4 +12,12 @@ class StringPath {
   static const String pathMaleIcon = 'assets/figma/male_icon.svg';
   static const String pathFemaleIcon = 'assets/figma/female_icon.svg';
   static const String pathAutumnCollection = 'assets/figma/carousel_image.png';
+  static const String pathFeatureTurtleneck =
+      'assets/figma/ac4448f9289ba74dc8e260cf2469fe907263ed9b.png';
+  static const String pathFeatureLongSleeve =
+      'assets/figma/265cd7ba4de44d517944d6e28fbe7a516c2c8937.png';
+  static const String pathFeatureSportwear =
+      'assets/figma/761f46596218a649ae167df03599465380531f96.png';
+  static const String pathFeatureElegantDress =
+      'assets/figma/09a1be8060c68fe8e2d0ea8f62839ee9328cede6.png';
 }

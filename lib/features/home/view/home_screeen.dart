@@ -2,6 +2,7 @@ import 'package:base_project_flutter_getx/common/utils/CustomColors.dart';
 import 'package:base_project_flutter_getx/common/utils/dimens.dart';
 import 'package:base_project_flutter_getx/common/utils/string_path.dart';
 import 'package:base_project_flutter_getx/common/utils/string_resources.dart';
+import 'package:base_project_flutter_getx/common/widgets/section_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -33,10 +34,38 @@ class _HomeScreenState extends State<HomeScreen> {
   ];
 
   int _selectedCategoryIndex = 0;
+
   late final PageController _carouselController;
   final List<String> _carouselImages =
       List<String>.filled(3, StringPath.pathAutumnCollection);
   int _currentCarouselIndex = 0;
+  final List<_FeatureProductData> _featureProducts =
+      const <_FeatureProductData>[
+    _FeatureProductData(
+      name: StringsResource.strProductTurtleneckSweater,
+      price: StringsResource.strPriceTurtleneckSweater,
+      imagePath: StringPath.pathFeatureTurtleneck,
+      backgroundColor: CustomColors.featureCardBackgroundPrimary,
+    ),
+    _FeatureProductData(
+      name: StringsResource.strProductLongSleeveDress,
+      price: StringsResource.strPriceLongSleeveDress,
+      imagePath: StringPath.pathFeatureLongSleeve,
+      backgroundColor: CustomColors.featureCardBackgroundPrimary,
+    ),
+    _FeatureProductData(
+      name: StringsResource.strProductSportwearSet,
+      price: StringsResource.strPriceSportwearSet,
+      imagePath: StringPath.pathFeatureSportwear,
+      backgroundColor: CustomColors.featureCardBackgroundSecondary,
+    ),
+    _FeatureProductData(
+      name: StringsResource.strProductElegantDress,
+      price: StringsResource.strPriceElegantDress,
+      imagePath: StringPath.pathFeatureElegantDress,
+      backgroundColor: CustomColors.featureCardBackgroundTertiary,
+    ),
+  ];
 
   @override
   void initState() {
@@ -101,41 +130,66 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: Dimens.d16,
-          vertical: Dimens.d24,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            _CategoriesSection(
-              categories: _categories,
-              selectedIndex: _selectedCategoryIndex,
-              onCategoryTap: (int index) {
-                if (_selectedCategoryIndex == index) {
-                  return;
-                }
-                setState(() {
-                  _selectedCategoryIndex = index;
-                });
-              },
-            ),
-            const SizedBox(height: Dimens.d24),
-            _CarouselSection(
-              images: _carouselImages,
-              controller: _carouselController,
-              currentIndex: _currentCarouselIndex,
-              onPageChanged: (int index) {
-                if (_currentCarouselIndex == index) {
-                  return;
-                }
-                setState(() {
-                  _currentCarouselIndex = index;
-                });
-              },
-            ),
-          ],
+      body: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: Dimens.d16,
+            vertical: Dimens.d24,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              _CategoriesSection(
+                categories: _categories,
+                selectedIndex: _selectedCategoryIndex,
+                onCategoryTap: (int index) {
+                  if (_selectedCategoryIndex == index) {
+                    return;
+                  }
+                  setState(() {
+                    _selectedCategoryIndex = index;
+                  });
+                },
+              ),
+              const SizedBox(height: Dimens.d24),
+              _CarouselSection(
+                images: _carouselImages,
+                controller: _carouselController,
+                currentIndex: _currentCarouselIndex,
+                onPageChanged: (int index) {
+                  if (_currentCarouselIndex == index) {
+                    return;
+                  }
+                  setState(() {
+                    _currentCarouselIndex = index;
+                  });
+                },
+              ),
+              const SizedBox(height: Dimens.d24),
+              const SectionHeader(
+                title: StringsResource.strFeatureProducts,
+                actionLabel: StringsResource.strShowAll,
+              ),
+              const SizedBox(height: Dimens.d16),
+              SizedBox(
+                height: Dimens.d227,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  physics: const BouncingScrollPhysics(),
+                  primary: false,
+                  itemCount: _featureProducts.length,
+                  separatorBuilder: (_, __) =>
+                      const SizedBox(width: Dimens.d20),
+                  itemBuilder: (BuildContext context, int index) {
+                    final _FeatureProductData product = _featureProducts[index];
+                    return _FeatureProductCard(product: product);
+                  },
+                ),
+              ),
+              const SizedBox(height: Dimens.d24),
+            ],
+          ),
         ),
       ),
     );
@@ -241,20 +295,23 @@ class _CategoryIcon extends StatelessWidget {
     }
 
     return Container(
-      height: Dimens.d50,
-      width: Dimens.d50,
-      decoration: const BoxDecoration(
-        color: CustomColors.categoryUnselectedBackground,
-        shape: BoxShape.circle,
-      ),
-      child: Center(
-        child: SvgPicture.asset(
-          assetPath,
-          height: Dimens.d24,
-          width: Dimens.d24,
-          colorFilter: const ColorFilter.mode(
-            CustomColors.categoryUnselectedIcon,
-            BlendMode.srcIn,
+      padding: const EdgeInsets.all(Dimens.d5),
+      child: Container(
+        height: Dimens.d50,
+        width: Dimens.d50,
+        decoration: const BoxDecoration(
+          color: CustomColors.categoryUnselectedBackground,
+          shape: BoxShape.circle,
+        ),
+        child: Center(
+          child: SvgPicture.asset(
+            assetPath,
+            height: Dimens.d24,
+            width: Dimens.d24,
+            colorFilter: const ColorFilter.mode(
+              CustomColors.categoryUnselectedIcon,
+              BlendMode.srcIn,
+            ),
           ),
         ),
       ),
@@ -270,6 +327,74 @@ class _CategoryItemData {
 
   final String name;
   final String assetPath;
+}
+
+class _FeatureProductCard extends StatelessWidget {
+  const _FeatureProductCard({
+    required this.product,
+  });
+
+  final _FeatureProductData product;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: Dimens.d126,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          ClipRRect(
+            borderRadius: BorderRadius.circular(Dimens.d10),
+            child: Container(
+              height: Dimens.d172,
+              width: double.infinity,
+              color: product.backgroundColor,
+              child: Image.asset(
+                product.imagePath,
+                fit: BoxFit.contain,
+              ),
+            ),
+          ),
+          const SizedBox(height: Dimens.d12),
+          Text(
+            product.name,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: Dimens.d12,
+              fontWeight: FontWeight.w500,
+              letterSpacing: -0.12,
+              color: CustomColors.featureTitle,
+            ),
+          ),
+          const SizedBox(height: Dimens.d2),
+          Text(
+            product.price,
+            style: const TextStyle(
+              fontSize: Dimens.d16,
+              fontWeight: FontWeight.w700,
+              color: CustomColors.featureTitle,
+              height: 1.2,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FeatureProductData {
+  const _FeatureProductData({
+    required this.name,
+    required this.price,
+    required this.imagePath,
+    required this.backgroundColor,
+  });
+
+  final String name;
+  final String price;
+  final String imagePath;
+  final Color backgroundColor;
 }
 
 class _CarouselSection extends StatelessWidget {

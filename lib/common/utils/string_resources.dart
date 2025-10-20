@@ -17,4 +17,14 @@ class StringsResource {
   static const String strCategoryAccessories = 'Accessories';
   static const String strCategoryBeauty = 'Beauty';
   static const String strAutumnCollectionTitle = 'Autumn\nCollection\n2021';
+  static const String strFeatureProducts = 'Feature Products';
+  static const String strShowAll = 'Show all';
+  static const String strProductTurtleneckSweater = 'Turtleneck Sweater';
+  static const String strProductLongSleeveDress = 'Long Sleeve Dress';
+  static const String strProductSportwearSet = 'Sportwear Set';
+  static const String strProductElegantDress = 'Elegant Dress';
+  static const String strPriceTurtleneckSweater = '\$ 39.99';
+  static const String strPriceLongSleeveDress = '\$ 45.00';
+  static const String strPriceSportwearSet = '\$ 80.00';
+  static const String strPriceElegantDress = '\$ 75.00';
 }
