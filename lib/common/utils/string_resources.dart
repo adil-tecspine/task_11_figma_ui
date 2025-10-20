@@ -27,4 +27,7 @@ class StringsResource {
   static const String strPriceLongSleeveDress = '\$ 45.00';
   static const String strPriceSportwearSet = '\$ 80.00';
   static const String strPriceElegantDress = '\$ 75.00';
+  static const String strNewCollectionTag = 'NEW COLLECTION';
+  static const String strNewCollectionTitleLineOne = 'HANG OUT';
+  static const String strNewCollectionTitleLineTwo = '& PARTY';
 }

@@ -20,4 +20,6 @@ class StringPath {
       'assets/figma/761f46596218a649ae167df03599465380531f96.png';
   static const String pathFeatureElegantDress =
       'assets/figma/09a1be8060c68fe8e2d0ea8f62839ee9328cede6.png';
+  static const String pathNewCollectionModel =
+      'assets/figma/253f5374175bb9210b2f2de3f4abe98c37fd3cbb.png';
 }

@@ -8,6 +8,7 @@ import 'package:base_project_flutter_getx/features/home/models/feature_product_d
 import 'package:base_project_flutter_getx/features/home/view/carousel_section.dart';
 import 'package:base_project_flutter_getx/features/home/view/categories_section.dart';
 import 'package:base_project_flutter_getx/features/home/view/feature_product_card.dart';
+import 'package:base_project_flutter_getx/features/home/view/new_collection_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -38,12 +39,6 @@ class _HomeScreenState extends State<HomeScreen> {
     ),
   ];
 
-  int _selectedCategoryIndex = 0;
-
-  late final PageController _carouselController;
-  final List<String> _carouselImages =
-      List<String>.filled(3, StringPath.pathAutumnCollection);
-  int _currentCarouselIndex = 0;
   final List<FeatureProductData> _featureProducts = const <FeatureProductData>[
     FeatureProductData(
       name: StringsResource.strProductTurtleneckSweater,
@@ -70,6 +65,13 @@ class _HomeScreenState extends State<HomeScreen> {
       backgroundColor: CustomColors.featureCardBackgroundTertiary,
     ),
   ];
+
+  final List<String> _carouselImages =
+      List<String>.filled(3, StringPath.pathAutumnCollection);
+
+  late final PageController _carouselController;
+  int _selectedCategoryIndex = 0;
+  int _currentCarouselIndex = 0;
 
   @override
   void initState() {
@@ -191,6 +193,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   },
                 ),
               ),
+              const SizedBox(height: Dimens.d24),
+              const NewCollectionBanner(),
               const SizedBox(height: Dimens.d24),
             ],
           ),
