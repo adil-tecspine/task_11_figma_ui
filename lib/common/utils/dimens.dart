@@ -71,6 +71,7 @@ class Dimens {
   static const double d172 = 172;
   static const double d200 = 200;
   static const double d227 = 227;
+  static const double d228 = 228;
   static const double d250 = 250;
   static const double d300 = 300;
 }
