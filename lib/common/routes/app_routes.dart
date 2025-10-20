@@ -1,4 +1,5 @@
 import 'package:base_project_flutter_getx/common/routes/route_names.dart';
+import 'package:base_project_flutter_getx/features/home/view/home_screeen.dart';
 import 'package:base_project_flutter_getx/features/welcome/view/welcome_screen.dart';
 import 'package:get/get.dart';
 
@@ -14,5 +15,6 @@ class AppRoutes {
             name: RouteNames.splashScreen, page: () => const SplashScreen()),
         GetPage(
             name: RouteNames.welcomeScreen, page: () => const WelcomeScreen()),
+        GetPage(name: RouteNames.homeScreen, page: () => const HomeScreen()),
       ];
 }
