@@ -12,4 +12,9 @@ class StringsResource {
 
   // Home Screen Strings
   static const String strGemStore = 'GemStore';
+  static const String strCategoryWomen = 'Women';
+  static const String strCategoryMen = 'Men';
+  static const String strCategoryAccessories = 'Accessories';
+  static const String strCategoryBeauty = 'Beauty';
+  static const String strAutumnCollectionTitle = 'Autumn\nCollection\n2021';
 }
