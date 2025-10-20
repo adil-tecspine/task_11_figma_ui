@@ -16,4 +16,9 @@ class CustomColors {
   static const Color categorySelectedText = Color(0xFF3A2C27);
   static const Color carouselIndicatorActive = Color(0xFFFFFFFF);
   static const Color carouselIndicatorInactive = Color(0x66FFFFFF);
+  static const Color featureShowAll = Color(0xFF9B9B9B);
+  static const Color featureTitle = Color(0xFF1D1F22);
+  static const Color featureCardBackgroundPrimary = Color(0xFFF4F2F0);
+  static const Color featureCardBackgroundSecondary = Color(0xFFF4F4F4);
+  static const Color featureCardBackgroundTertiary = Color(0xFFF2F2F2);
 }
