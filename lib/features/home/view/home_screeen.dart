@@ -239,6 +239,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               const SizedBox(height: Dimens.d24),
+              const SectionHeader(
+                title: StringsResource.strTopCollection,
+                actionLabel: StringsResource.strShowAll,
+              ),
+              const SizedBox(height: Dimens.d16),
+              const TopCollectionBanner(),
+              const SizedBox(height: Dimens.d24),
             ],
           ),
         ),

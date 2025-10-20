@@ -24,4 +24,6 @@ class StringPath {
       'assets/figma/253f5374175bb9210b2f2de3f4abe98c37fd3cbb.png';
   static const String preRecommendedWhiteFashionHoodie =
       'assets/figma/ce9ccb3eabc00976156cd7a6ef7715b1e60e96f3.png';
+  static const String preTopCollectionModel =
+      'assets/figma/3d8289e005f646c4c914bb766d81b1457a1815b2.png';
 }

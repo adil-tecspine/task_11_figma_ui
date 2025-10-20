@@ -20,6 +20,7 @@ class StringsResource {
   static const String strFeatureProducts = 'Feature Products';
   static const String strShowAll = 'Show all';
   static const String strRecommended = 'Recommended';
+  static const String strTopCollection = 'Top Collection';
   static const String strProductTurtleneckSweater = 'Turtleneck Sweater';
   static const String strProductLongSleeveDress = 'Long Sleeve Dress';
   static const String strProductSportwearSet = 'Sportwear Set';
@@ -31,6 +32,7 @@ class StringsResource {
   static const String strProductWhiteFashionHoodie = 'White fashion hoodie';
   static const String strPriceWhiteFashionHoodie = '\$ 29.00';
   static const String strNewCollectionTag = 'NEW COLLECTION';
-  static const String strNewCollectionTitleLineOne = 'HANG OUT';
-  static const String strNewCollectionTitleLineTwo = '& PARTY';
+  static const String strNewCollectionTitle = 'HANG OUT\n& PARTY';
+  static const String strSaleUpTo40 = 'Sale up to 40%';
+  static const String strForSlimBeauty = 'FOR SLIM\n& BEAUTY';
 }
