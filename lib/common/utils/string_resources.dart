@@ -4,5 +4,9 @@ All rights are reserved for this project.
  */
 class StringsResource {
   StringsResource._();
-  // static const strWelcomeBack = 'Welcome Back!';
- }
+
+  // Splash Screen Strings
+  static const String strWelcomeToGemStore = 'Welcome to GemStore!';
+  static const String strHomeForFashionista = 'The home for a fashionista';
+  static const String strGetStarted = 'Get Started';
+}

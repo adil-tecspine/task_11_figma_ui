@@ -1,9 +1,8 @@
-
 /*
 This File is Created by Faizan Saeed on 5/1/2025
 All rights are reserved for this project.
  */
-class Dimens{
+class Dimens {
   Dimens._();
   static const double d0 = 0;
   static const double d1 = 1;
@@ -58,6 +57,7 @@ class Dimens{
   static const double d50 = 50;
   static const double d55 = 55;
   static const double d60 = 60;
+  static const double d64 = 64;
   static const double d70 = 70;
   static const double d80 = 80;
   static const double d85 = 85;
