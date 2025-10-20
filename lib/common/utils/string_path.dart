@@ -26,4 +26,6 @@ class StringPath {
       'assets/figma/ce9ccb3eabc00976156cd7a6ef7715b1e60e96f3.png';
   static const String preTopCollectionModel =
       'assets/figma/3d8289e005f646c4c914bb766d81b1457a1815b2.png';
+  static const String preSummerCollectionModel =
+      'assets/figma/071373fad51ad0143a98105907f84f8d80c53d58.png';
 }

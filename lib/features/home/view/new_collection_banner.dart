@@ -20,6 +20,8 @@ class NewCollectionBanner extends StatelessWidget {
       innerCircleColor: CustomColors.newCollectionCircle,
       outerCircleOpacity: 0.5,
       innerCircleOpacity: 1,
+      outerCircleSize: Dimens.d132,
+      innerCircleSize: Dimens.d100,
       contentPadding: EdgeInsets.only(
         left: Dimens.d24,
         top: Dimens.d24,
@@ -57,6 +59,8 @@ class TopCollectionBanner extends StatelessWidget {
       innerCircleColor: CustomColors.newCollectionCircle,
       outerCircleOpacity: 0.35,
       innerCircleOpacity: 0.8,
+      outerCircleSize: Dimens.d132,
+      innerCircleSize: Dimens.d100,
       outerCircleTop: Dimens.d16,
       outerCircleRight: Dimens.d24,
       contentPadding: EdgeInsets.only(
@@ -69,12 +73,55 @@ class TopCollectionBanner extends StatelessWidget {
       imagePath: StringPath.preTopCollectionModel,
       imageAlignment: Alignment.bottomRight,
       imagePadding: EdgeInsets.only(
-        right: Dimens.d40,
-        top: Dimens.d14,
-        bottom: Dimens.d4,
+        right: Dimens.d32,
+        top: Dimens.d12,
+        bottom: Dimens.d0,
       ),
       imageHeight: Dimens.d168,
       imageFit: BoxFit.contain,
+    );
+  }
+}
+
+class SummerCollectionBanner extends StatelessWidget {
+  const SummerCollectionBanner({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const _PromotionalBanner(
+      height: Dimens.d210,
+      backgroundColor: CustomColors.newCollectionBackground,
+      tag: StringsResource.strSummerCollectionTag,
+      tagColor: CustomColors.newCollectionSubTitle,
+      tagFontWeight: FontWeight.w300,
+      title: StringsResource.strMostSexyFabulousDesign,
+      titleColor: CustomColors.newCollectionTitle,
+      titleFontWeight: FontWeight.w500,
+      titleHeight: 1.48,
+      outerCircleColor: CustomColors.newCollectionCircle,
+      innerCircleColor: CustomColors.newCollectionCircle,
+      outerCircleOpacity: 0.4,
+      innerCircleOpacity: 0.8,
+      outerCircleSize: Dimens.d132,
+      innerCircleSize: Dimens.d100,
+      outerCircleTop: Dimens.d16,
+      outerCircleRight: Dimens.d24,
+      contentPadding: EdgeInsets.only(
+        left: Dimens.d24,
+        top: Dimens.d32,
+        bottom: Dimens.d32,
+        right: Dimens.d0,
+      ),
+      tagTitleSpacing: Dimens.d20,
+      imagePath: StringPath.preSummerCollectionModel,
+      imageAlignment: Alignment.bottomRight,
+      imagePadding: EdgeInsets.only(
+        right: Dimens.d16,
+        bottom: Dimens.d0,
+      ),
+      imageHeight: Dimens.d229,
+      imageFit: BoxFit.cover,
+      showSecondCircle: false,
     );
   }
 }
@@ -95,6 +142,8 @@ class _PromotionalBanner extends StatelessWidget {
     required this.imagePath,
     required this.imageAlignment,
     required this.imagePadding,
+    required this.outerCircleSize,
+    required this.innerCircleSize,
     this.tagFontWeight = FontWeight.w400,
     this.tagTitleSpacing = Dimens.d23,
     this.titleFontWeight = FontWeight.w400,
@@ -120,6 +169,8 @@ class _PromotionalBanner extends StatelessWidget {
   final Color innerCircleColor;
   final double outerCircleOpacity;
   final double innerCircleOpacity;
+  final double outerCircleSize;
+  final double innerCircleSize;
   final double outerCircleTop;
   final double outerCircleRight;
   final EdgeInsetsGeometry contentPadding;
@@ -144,22 +195,24 @@ class _PromotionalBanner extends StatelessWidget {
               right: outerCircleRight,
               top: outerCircleTop,
               child: Container(
-                height: Dimens.d132,
-                width: Dimens.d132,
+                height: outerCircleSize,
+                width: outerCircleSize,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: outerCircleColor.withValues(alpha: outerCircleOpacity),
                 ),
                 alignment: showSecondCircle ? Alignment.center : null,
-                child: Container(
-                  height: Dimens.d100,
-                  width: Dimens.d100,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color:
-                        innerCircleColor.withValues(alpha: innerCircleOpacity),
-                  ),
-                ),
+                child: showSecondCircle
+                    ? Container(
+                        height: innerCircleSize,
+                        width: innerCircleSize,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: innerCircleColor.withValues(
+                              alpha: innerCircleOpacity),
+                        ),
+                      )
+                    : null,
               ),
             ),
             Align(

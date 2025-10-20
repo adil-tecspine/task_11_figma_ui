@@ -29,10 +29,8 @@ class CarouselSection extends StatelessWidget {
             itemCount: images.length,
             onPageChanged: onPageChanged,
             itemBuilder: (BuildContext context, int index) {
-              return Padding(
-                padding: EdgeInsets.only(
-                  right: index == images.length - 1 ? Dimens.d0 : Dimens.d12,
-                ),
+              return Container(
+                margin: const EdgeInsets.symmetric(horizontal: Dimens.d8),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(Dimens.d24),
                   child: Stack(
