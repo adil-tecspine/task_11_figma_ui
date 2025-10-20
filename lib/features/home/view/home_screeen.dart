@@ -5,10 +5,12 @@ import 'package:base_project_flutter_getx/common/utils/string_resources.dart';
 import 'package:base_project_flutter_getx/common/widgets/section_header.dart';
 import 'package:base_project_flutter_getx/features/home/models/category_item_data.dart';
 import 'package:base_project_flutter_getx/features/home/models/feature_product_data.dart';
+import 'package:base_project_flutter_getx/features/home/models/recommended_product_data.dart';
 import 'package:base_project_flutter_getx/features/home/view/carousel_section.dart';
 import 'package:base_project_flutter_getx/features/home/view/categories_section.dart';
 import 'package:base_project_flutter_getx/features/home/view/feature_product_card.dart';
 import 'package:base_project_flutter_getx/features/home/view/new_collection_banner.dart';
+import 'package:base_project_flutter_getx/features/home/view/recommended_product_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -63,6 +65,25 @@ class _HomeScreenState extends State<HomeScreen> {
       price: StringsResource.strPriceElegantDress,
       imagePath: StringPath.pathFeatureElegantDress,
       backgroundColor: CustomColors.featureCardBackgroundTertiary,
+    ),
+  ];
+
+  final List<RecommendedProductData> _recommendedProducts =
+      const <RecommendedProductData>[
+    RecommendedProductData(
+      name: StringsResource.strProductWhiteFashionHoodie,
+      price: StringsResource.strPriceWhiteFashionHoodie,
+      imagePath: StringPath.preRecommendedWhiteFashionHoodie,
+    ),
+    RecommendedProductData(
+      name: StringsResource.strProductWhiteFashionHoodie,
+      price: StringsResource.strPriceWhiteFashionHoodie,
+      imagePath: StringPath.preRecommendedWhiteFashionHoodie,
+    ),
+    RecommendedProductData(
+      name: StringsResource.strProductWhiteFashionHoodie,
+      price: StringsResource.strPriceWhiteFashionHoodie,
+      imagePath: StringPath.preRecommendedWhiteFashionHoodie,
     ),
   ];
 
@@ -195,6 +216,28 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: Dimens.d24),
               const NewCollectionBanner(),
+              const SizedBox(height: Dimens.d24),
+              const SectionHeader(
+                title: StringsResource.strRecommended,
+                actionLabel: StringsResource.strShowAll,
+              ),
+              const SizedBox(height: Dimens.d16),
+              SizedBox(
+                height: Dimens.d66,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  physics: const BouncingScrollPhysics(),
+                  primary: false,
+                  itemCount: _recommendedProducts.length,
+                  separatorBuilder: (_, __) =>
+                      const SizedBox(width: Dimens.d16),
+                  itemBuilder: (BuildContext context, int index) {
+                    final RecommendedProductData product =
+                        _recommendedProducts[index];
+                    return RecommendedProductCard(product: product);
+                  },
+                ),
+              ),
               const SizedBox(height: Dimens.d24),
             ],
           ),

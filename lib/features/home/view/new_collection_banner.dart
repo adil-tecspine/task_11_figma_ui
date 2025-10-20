@@ -10,7 +10,7 @@ class NewCollectionBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(Dimens.d10),
+      borderRadius: BorderRadius.circular(Dimens.d24),
       child: Container(
         height: Dimens.d172,
         width: double.infinity,

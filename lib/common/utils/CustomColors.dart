@@ -21,6 +21,7 @@ class CustomColors {
   static const Color featureCardBackgroundPrimary = Color(0xFFF4F2F0);
   static const Color featureCardBackgroundSecondary = Color(0xFFF4F4F4);
   static const Color featureCardBackgroundTertiary = Color(0xFFF2F2F2);
+  static const Color recommendedCardBorder = Color(0xFFF9F9F9);
   static const Color newCollectionBackground = Color(0xFFF8F8FA);
   static const Color newCollectionSubTitle = Color(0xFF777E90);
   static const Color newCollectionTitle = Color(0xFF353945);
