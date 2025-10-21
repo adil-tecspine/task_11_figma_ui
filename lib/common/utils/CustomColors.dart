@@ -27,4 +27,20 @@ class CustomColors {
   static const Color newCollectionTitle = Color(0xFF353945);
   static const Color newCollectionCircle = Color(0xFFE2E2E2);
   static const Color smallBannerCategory = Color(0xFF737680);
+  static const Color productHeroBackground = Color(0xFFFFFBF8);
+  static const Color productHeroCircle = Color(0xFFEACAB7);
+  static const Color productAvailableLabel = Color(0xFFA6ABC4);
+  static const Color productDivider = Color(0xFFF3F3F6);
+  static const Color productSizeChipBackground = Color(0xFFF4F4F6);
+  static const Color productSizeChipSelectedBackground = Color(0xFF515151);
+  static const Color productSizeChipSelectedText = Color(0xFFFFFFFF);
+  static const Color productSizeChipUnselectedText = Color(0xFFC5C5C5);
+  static const Color productAddToCartBackground = Color(0xFF343434);
+  static const Color productColorPeach = Color(0xFFE7C0A7);
+  static const Color productColorBlack = Color(0xFF050302);
+  static const Color productColorCoral = Color(0xFFEE6969);
+  static const Color productColorSlate = Color(0xFF4F585E);
+  static const Color productIndicatorActive = Color(0xFF4F4F4F);
+  static const Color productIndicatorInactive = Color(0xFFBDBDBD);
+  static const Color productRatingStar = Color(0xFF508A7B);
 }

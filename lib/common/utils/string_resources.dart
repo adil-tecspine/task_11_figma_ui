@@ -42,4 +42,17 @@ class StringsResource {
       'Most sexy\n& fabulous\ndesign';
   static const String strTheOfficeLife = 'The\nOffice\nLife';
   static const String strElegantDesign = 'Elegant\nDesign';
+
+  // Product Screen Strings
+  static const String strLabelColor = 'Color';
+  static const String strLabelSize = 'Size';
+  static const String strLabelAvailable = 'available';
+  static const String strProductReviewCount = '(83)';
+  static const String strProductDescription = 'Description';
+  static const String strReviews = 'Reviews';
+  static const String strSimilarProduct = 'Similar Product';
+  static const String strAddToCart = 'Add To Cart';
+  static const String strSizeSmall = 'S';
+  static const String strSizeMedium = 'M';
+  static const String strSizeLarge = 'L';
 }

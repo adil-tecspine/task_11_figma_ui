@@ -55,16 +55,19 @@ class Dimens {
   static const double d48 = 48;
   static const double d49 = 49;
   static const double d50 = 50;
+  static const double d52 = 52;
   static const double d55 = 55;
   static const double d60 = 60;
   static const double d64 = 64;
   static const double d66 = 66;
   static const double d70 = 70;
   static const double d80 = 80;
+  static const double d82 = 82;
   static const double d85 = 85;
   static const double d90 = 90;
   static const double d100 = 100;
   static const double d110 = 110;
+  static const double d112 = 112;
   static const double d114 = 114;
   static const double d120 = 120;
   static const double d126 = 126;
@@ -82,6 +85,8 @@ class Dimens {
   static const double d227 = 227;
   static const double d228 = 228;
   static const double d229 = 229;
+  static const double d234 = 234;
   static const double d250 = 250;
   static const double d300 = 300;
+  static const double d420 = 420;
 }

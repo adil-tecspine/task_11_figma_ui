@@ -32,4 +32,11 @@ class StringPath {
       'assets/figma/24642656f175b762469766070dae1ee73196af89.png';
   static const String preBannerElegantDesign =
       'assets/figma/2059944f83f665e563d29b20be6188383e033306.png';
+  static const String pathProductSportwearHero =
+      'assets/figma/550c305749d6c4a8efe5849bb6952d297db4e2c1.png';
+
+  static const String pathProductRatingStars = 'assets/figma/rating_stars.svg';
+  static const String pathProductDivider =
+      'assets/figma/0e2f684f288362e18e2fd4755977f00ac0dbd073.svg';
+  static const String pathProductBag = 'assets/figma/product_icon.svg';
 }
