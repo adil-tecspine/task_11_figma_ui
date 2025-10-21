@@ -28,4 +28,8 @@ class StringPath {
       'assets/figma/3d8289e005f646c4c914bb766d81b1457a1815b2.png';
   static const String preSummerCollectionModel =
       'assets/figma/071373fad51ad0143a98105907f84f8d80c53d58.png';
+  static const String preBannerOfficeLife =
+      'assets/figma/24642656f175b762469766070dae1ee73196af89.png';
+  static const String preBannerElegantDesign =
+      'assets/figma/2059944f83f665e563d29b20be6188383e033306.png';
 }

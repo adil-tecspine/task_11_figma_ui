@@ -22,6 +22,8 @@ class StringsResource {
   static const String strRecommended = 'Recommended';
   static const String strTopCollection = 'Top Collection';
   static const String strSummerCollectionTag = 'Summer Collection 2021';
+  static const String strBannerCategoryTShirts = 'T-Shirts';
+  static const String strBannerCategoryDresses = 'Dresses';
   static const String strProductTurtleneckSweater = 'Turtleneck Sweater';
   static const String strProductLongSleeveDress = 'Long Sleeve Dress';
   static const String strProductSportwearSet = 'Sportwear Set';
@@ -38,4 +40,6 @@ class StringsResource {
   static const String strForSlimBeauty = 'FOR SLIM\n& BEAUTY';
   static const String strMostSexyFabulousDesign =
       'Most sexy\n& fabulous\ndesign';
+  static const String strTheOfficeLife = 'The\nOffice\nLife';
+  static const String strElegantDesign = 'Elegant\nDesign';
 }

@@ -26,4 +26,5 @@ class CustomColors {
   static const Color newCollectionSubTitle = Color(0xFF777E90);
   static const Color newCollectionTitle = Color(0xFF353945);
   static const Color newCollectionCircle = Color(0xFFE2E2E2);
+  static const Color smallBannerCategory = Color(0xFF737680);
 }

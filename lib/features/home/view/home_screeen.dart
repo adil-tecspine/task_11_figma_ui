@@ -247,6 +247,8 @@ class _HomeScreenState extends State<HomeScreen> {
               const TopCollectionBanner(),
               const SizedBox(height: Dimens.d16),
               const SummerCollectionBanner(),
+              const SizedBox(height: Dimens.d16),
+              const SmallPromotionalBannersRow(),
               const SizedBox(height: Dimens.d24),
             ],
           ),
