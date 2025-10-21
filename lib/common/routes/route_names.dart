@@ -7,4 +7,5 @@ class RouteNames {
   static const String welcomeScreen = '/welcome_screen';
   static const String homeScreen = '/home_screen';
   static const String productScreen = '/product_screen';
+  static const String collectionScreen = '/collection_screen';
 }

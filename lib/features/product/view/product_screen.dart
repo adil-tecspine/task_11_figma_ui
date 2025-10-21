@@ -4,6 +4,7 @@ import 'package:base_project_flutter_getx/common/utils/CustomColors.dart';
 import 'package:base_project_flutter_getx/common/utils/dimens.dart';
 import 'package:base_project_flutter_getx/common/utils/string_path.dart';
 import 'package:base_project_flutter_getx/common/utils/string_resources.dart';
+import 'package:base_project_flutter_getx/common/widgets/circular_icon_button.dart';
 import 'package:base_project_flutter_getx/features/product/view/add_to_cart_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -163,52 +164,26 @@ class _ProductScreenState extends State<ProductScreen> {
   }
 
   Widget _buildBackButton() {
-    // Use Material for the circular shape, color, and shadow
-    return Material(
-      color: Colors.white,
-      shape: const CircleBorder(),
-      elevation: 2.0, // This provides the subtle shadow
-      shadowColor: Colors.black.withOpacity(0.15),
-      child: InkWell(
-        // InkWell provides the tap ripple effect
-        customBorder: const CircleBorder(),
-        onTap: () {},
-        child: Container(
-          // This container just sets the size
-          height: 36.0, // Based on your original Dimens.d36
-          width: 36.0, // Based on your original Dimens.d36
-          alignment: Alignment.center,
-          child: const Icon(
-            Icons.arrow_back_ios_new, // A standard icon that matches the image
-            color: Color(0xFF3A4B6F), // Approximated dark blue from your image
-            size: 20.0, // Sized to fit nicely inside the 36.0 circle
-          ),
-        ),
+    return CircularIconButton(
+      onTap: () {},
+      icon: const Icon(
+        Icons.arrow_back_ios_new,
+        color: Color(0xFF3A4B6F),
+        size: 20.0,
       ),
     );
   }
 
   Widget _buildFavoriteButton() {
-    return Material(
-      color: Colors.white,
-      shape: const CircleBorder(),
-      elevation: 2.0, // This creates the subtle shadow
-      shadowColor: Colors.black.withOpacity(0.15),
-      child: InkWell(
-        customBorder: const CircleBorder(),
-        onTap: () {
-          // Add your favorite button tap logic here
-        },
-        child: Container(
-          height: 38.0, // Based on your original Dimens.d38
-          width: 38.0, // Based on your original Dimens.d38
-          alignment: Alignment.center,
-          child: const Icon(
-            Icons.favorite, // A standard heart icon
-            color: Color(0xFFFF706B), // Approximated red color from your image
-            size: 24.0, // Sized to fit nicely inside the 38.0 circle
-          ),
-        ),
+    return CircularIconButton(
+      size: 38.0,
+      onTap: () {
+        // Add your favorite button tap logic here
+      },
+      icon: const Icon(
+        Icons.favorite,
+        color: Color(0xFFFF706B),
+        size: 24.0,
       ),
     );
   }

@@ -1,4 +1,5 @@
 import 'package:base_project_flutter_getx/common/routes/route_names.dart';
+import 'package:base_project_flutter_getx/features/collection/view/collection_screen.dart';
 import 'package:base_project_flutter_getx/features/home/view/home_screeen.dart';
 import 'package:base_project_flutter_getx/features/product/view/product_screen.dart';
 import 'package:base_project_flutter_getx/features/welcome/view/welcome_screen.dart';
@@ -19,5 +20,8 @@ class AppRoutes {
         GetPage(name: RouteNames.homeScreen, page: () => const HomeScreen()),
         GetPage(
             name: RouteNames.productScreen, page: () => const ProductScreen()),
+        GetPage(
+            name: RouteNames.collectionScreen,
+            page: () => const CollectionScreen()),
       ];
 }

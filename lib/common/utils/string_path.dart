@@ -39,4 +39,15 @@ class StringPath {
   static const String pathProductDivider =
       'assets/figma/0e2f684f288362e18e2fd4755977f00ac0dbd073.svg';
   static const String pathProductBag = 'assets/figma/product_icon.svg';
+
+  static const String pathCollectionHero =
+      'assets/figma/15fabd854b7cb3b15474b1d58ae3661dd03a76db.png';
+  static const String pathCollectionKnittedVestDress =
+      'assets/figma/3317fecc6eb2a922a46e1c26e4f6c06d241be6a4.png';
+  static const String pathCollectionKnittedDress =
+      'assets/figma/41b13bb5ba108548155aacf1d8be86f40a3df440.png';
+  static const String pathCollectionRibbedTop =
+      'assets/figma/07ec490f49087b339f28529fea26f28f06d36a7a.png';
+  static const String pathCollectionCropTopBeige =
+      'assets/figma/1b81bcf92cffddcc68aca83f951ef9428a7e9606.png';
 }

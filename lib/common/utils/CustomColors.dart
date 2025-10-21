@@ -43,4 +43,7 @@ class CustomColors {
   static const Color productIndicatorActive = Color(0xFF4F4F4F);
   static const Color productIndicatorInactive = Color(0xFFBDBDBD);
   static const Color productRatingStar = Color(0xFF508A7B);
+  static const Color collectionFavoriteActive = Color(0xFFFF6E6E);
+  static const Color collectionFavoriteInactive = Color(0xFFD8D8D8);
+  static const Color collectionRatingInactive = Color(0xFFCFCFCF);
 }

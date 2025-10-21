@@ -55,4 +55,17 @@ class StringsResource {
   static const String strSizeSmall = 'S';
   static const String strSizeMedium = 'M';
   static const String strSizeLarge = 'L';
+
+  // Collection Screen Strings
+  static const String strCollectionKnittedVestDress = 'Knitted Vest Dress';
+  static const String strCollectionKnittedDress = 'Knitted Dress';
+  static const String strCollectionRibbedTop = 'Ribbed Top';
+  static const String strCollectionCropTopBeige = 'Crop top beige';
+  static const String strPriceKnittedVestDress = '\$ 85.00';
+  static const String strPriceKnittedDress = '\$ 64.00';
+  static const String strPriceRibbedTop = '\$ 25.00';
+  static const String strPriceCropTopBeige = '\$ 24.00';
+  static const String strReviewCountFifty = '(50)';
+  static const String strReviewCountThirtyNine = '(39)';
+  static const String strReviewCountThirtySeven = '(37)';
 }
