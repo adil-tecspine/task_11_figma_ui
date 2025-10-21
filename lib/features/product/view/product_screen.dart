@@ -5,89 +5,59 @@ import 'package:base_project_flutter_getx/common/utils/dimens.dart';
 import 'package:base_project_flutter_getx/common/utils/string_path.dart';
 import 'package:base_project_flutter_getx/common/utils/string_resources.dart';
 import 'package:base_project_flutter_getx/common/widgets/circular_icon_button.dart';
+import 'package:base_project_flutter_getx/features/product/controller/product_controller.dart';
 import 'package:base_project_flutter_getx/features/product/view/add_to_cart_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 
-class ProductScreen extends StatefulWidget {
+class ProductScreen extends StatelessWidget {
   const ProductScreen({super.key});
 
   @override
-  State<ProductScreen> createState() => _ProductScreenState();
-}
-
-class _ProductScreenState extends State<ProductScreen> {
-  late final PageController _pageController;
-  int _currentImageIndex = 0;
-  int _selectedColorIndex = 0;
-  int _selectedSizeIndex = 2;
-
-  static const List<String> _productImages = <String>[
-    StringPath.pathProductSportwearHero,
-    StringPath.pathProductSportwearHero,
-    StringPath.pathProductSportwearHero,
-    StringPath.pathProductSportwearHero, // Added 4th to match indicator
-  ];
-
-  static const List<Color> _colorOptions = <Color>[
-    CustomColors.productColorPeach,
-    CustomColors.productColorBlack,
-    CustomColors.productColorCoral,
-  ];
-
-  static const List<String> _sizeOptions = <String>[
-    StringsResource.strSizeSmall,
-    StringsResource.strSizeMedium,
-    StringsResource.strSizeLarge,
-  ];
-
-  @override
-  void initState() {
-    super.initState();
-    _pageController = PageController(viewportFraction: 0.9);
-  }
-
-  @override
-  void dispose() {
-    _pageController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final Size size = MediaQuery.of(context).size;
-    final double safeTop = MediaQuery.of(context).padding.top;
-    final double safeBottom = MediaQuery.of(context).padding.bottom;
-    final double availableHeight =
-        math.max(size.height - safeTop - safeBottom, 0);
-    final double heroHeight = safeTop + (availableHeight * .6);
-    const double overlap = Dimens.d112;
+    return GetBuilder<ProductController>(
+      init: ProductController(),
+      builder: (ProductController controller) {
+        final Size size = MediaQuery.of(context).size;
+        final double safeTop = MediaQuery.of(context).padding.top;
+        final double safeBottom = MediaQuery.of(context).padding.bottom;
+        final double availableHeight =
+            math.max(size.height - safeTop - safeBottom, 0);
+        final double heroHeight = safeTop + (availableHeight * .6);
+        const double overlap = Dimens.d112;
 
-    return Scaffold(
-      backgroundColor: Colors.white,
-      bottomSheet: const AddToCartBottomSheet(),
-      body: Stack(
-        children: <Widget>[
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            height: heroHeight,
-            child: _buildHeroSection(safeTop, overlap),
+        return Scaffold(
+          backgroundColor: Colors.white,
+          bottomSheet: const AddToCartBottomSheet(),
+          body: Stack(
+            children: <Widget>[
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                height: heroHeight,
+                child: _buildHeroSection(controller, safeTop, overlap),
+              ),
+              Positioned(
+                left: 0,
+                right: 0,
+                top: heroHeight - overlap,
+                bottom: 0,
+                child: _buildProductDetails(controller, safeBottom),
+              ),
+            ],
           ),
-          Positioned(
-            left: 0,
-            right: 0,
-            top: heroHeight - overlap,
-            bottom: 0, // <-- CHANGED
-            child: _buildProductDetails(safeBottom), // <-- Pass safeBottom
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 
-  Widget _buildHeroSection(double safeTop, double overlap) {
+  Widget _buildHeroSection(
+    ProductController controller,
+    double safeTop,
+    double overlap,
+  ) {
     return SizedBox(
       height: double.infinity,
       child: Stack(
@@ -115,24 +85,17 @@ class _ProductScreenState extends State<ProductScreen> {
               children: <Widget>[
                 Expanded(
                   child: PageView.builder(
-                    controller: _pageController,
+                    controller: controller.pageController,
                     physics: const BouncingScrollPhysics(),
-                    itemCount: _productImages.length,
-                    onPageChanged: (int index) {
-                      if (_currentImageIndex == index) {
-                        return;
-                      }
-                      setState(() {
-                        _currentImageIndex = index;
-                      });
-                    },
+                    itemCount: controller.productImages.length,
+                    onPageChanged: controller.onImageChanged,
                     itemBuilder: (BuildContext context, int index) {
                       return Padding(
                         padding: const EdgeInsets.symmetric(
                           horizontal: Dimens.d16,
                         ),
                         child: Image.asset(
-                          _productImages[index],
+                          controller.productImages[index],
                           fit: BoxFit.contain,
                         ),
                       );
@@ -146,7 +109,7 @@ class _ProductScreenState extends State<ProductScreen> {
             bottom: overlap + Dimens.d16,
             left: 0,
             right: 0,
-            child: Center(child: _buildImageIndicator()),
+            child: Center(child: _buildImageIndicator(controller)),
           ),
           Positioned(
             top: safeTop + Dimens.d16,
@@ -188,11 +151,12 @@ class _ProductScreenState extends State<ProductScreen> {
     );
   }
 
-  Widget _buildImageIndicator() {
+  Widget _buildImageIndicator(ProductController controller) {
     return Row(
       mainAxisSize: MainAxisSize.min,
-      children: List<Widget>.generate(_productImages.length, (int index) {
-        final bool isActive = _currentImageIndex == index;
+      children:
+          List<Widget>.generate(controller.productImages.length, (int index) {
+        final bool isActive = controller.currentImageIndex == index;
         return AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           margin: const EdgeInsets.symmetric(horizontal: Dimens.d3),
@@ -209,7 +173,10 @@ class _ProductScreenState extends State<ProductScreen> {
     );
   }
 
-  Widget _buildProductDetails(double safeBottom) {
+  Widget _buildProductDetails(
+    ProductController controller,
+    double safeBottom,
+  ) {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
@@ -248,7 +215,7 @@ class _ProductScreenState extends State<ProductScreen> {
                   const SizedBox(height: Dimens.d16),
                   _buildDivider(),
                   const SizedBox(height: Dimens.d20),
-                  _buildColorAndSizeSelectors(),
+                  _buildColorAndSizeSelectors(controller),
                   const SizedBox(height: Dimens.d24),
                   _buildDivider(),
                   const SizedBox(height: Dimens.d16),
@@ -322,18 +289,18 @@ class _ProductScreenState extends State<ProductScreen> {
     );
   }
 
-  Widget _buildColorAndSizeSelectors() {
+  Widget _buildColorAndSizeSelectors(ProductController controller) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Expanded(child: _buildColorSelector()),
+        Expanded(child: _buildColorSelector(controller)),
         const SizedBox(width: Dimens.d24),
-        Expanded(child: _buildSizeSelector()),
+        Expanded(child: _buildSizeSelector(controller)),
       ],
     );
   }
 
-  Widget _buildColorSelector() {
+  Widget _buildColorSelector(ProductController controller) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -349,19 +316,15 @@ class _ProductScreenState extends State<ProductScreen> {
         Wrap(
           spacing: Dimens.d12,
           runSpacing: Dimens.d0,
-          children: List<Widget>.generate(_colorOptions.length, (int index) {
-            final bool isSelected = _selectedColorIndex == index;
+          children: List<Widget>.generate(controller.colorOptions.length,
+              (int index) {
+            final bool isSelected = controller.selectedColorIndex == index;
             // Removed the Padding widget that was causing overflow issues
             return _ColorChip(
-              color: _colorOptions[index],
+              color: controller.colorOptions[index],
               isSelected: isSelected,
               onTap: () {
-                if (_selectedColorIndex == index) {
-                  return;
-                }
-                setState(() {
-                  _selectedColorIndex = index;
-                });
+                controller.selectColor(index);
               },
             );
           }),
@@ -370,7 +333,7 @@ class _ProductScreenState extends State<ProductScreen> {
     );
   }
 
-  Widget _buildSizeSelector() {
+  Widget _buildSizeSelector(ProductController controller) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -384,22 +347,19 @@ class _ProductScreenState extends State<ProductScreen> {
         ),
         const SizedBox(height: Dimens.d16),
         Row(
-          children: List<Widget>.generate(_sizeOptions.length, (int index) {
-            final bool isSelected = _selectedSizeIndex == index;
+          children:
+              List<Widget>.generate(controller.sizeOptions.length, (int index) {
+            final bool isSelected = controller.selectedSizeIndex == index;
             return Padding(
               padding: EdgeInsets.only(
-                right: index == _sizeOptions.length - 1 ? 0 : Dimens.d8,
+                right:
+                    index == controller.sizeOptions.length - 1 ? 0 : Dimens.d8,
               ),
               child: _SizeChip(
-                label: _sizeOptions[index],
+                label: controller.sizeOptions[index],
                 isSelected: isSelected,
                 onTap: () {
-                  if (_selectedSizeIndex == index) {
-                    return;
-                  }
-                  setState(() {
-                    _selectedSizeIndex = index;
-                  });
+                  controller.selectSize(index);
                 },
               ),
             );

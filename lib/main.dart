@@ -28,7 +28,7 @@ class MyApp extends StatelessWidget {
         fontFamily: 'ProductSans',
       ),
       getPages: AppRoutes.appRoutes(),
-      initialRoute: RouteNames.productScreen,
+      initialRoute: RouteNames.homeScreen,
     );
   }
 }
