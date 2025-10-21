@@ -227,6 +227,9 @@ class _ProductScreenState extends State<ProductScreen> {
       ),
       child: Column(
         children: <Widget>[
+          const SizedBox(
+            height: Dimens.d16,
+          ),
           Expanded(
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),

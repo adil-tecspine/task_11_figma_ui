@@ -45,6 +45,10 @@ flutter:
   # https://flutter.dev/to/asset-from-package
 
   # example:
+  fonts:
+    - family: ProductSans # This is the name you will use in your Dart code
+      fonts:
+        - asset: assets/font/ProductSans-Regular.ttf
   #fonts:
   # - family: Poppins
   #  fonts:
