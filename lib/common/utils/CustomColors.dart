@@ -7,14 +7,15 @@ All rights are reserved for this project.
 class CustomColors {
   CustomColors._();
 
-  static const Color categorySelectedPrimary = Color(0xFF3A2C27);
-  static const Color categorySelectedInner = Color(0xFF3A2C27);
-  static const Color categorySelectedBorder = Color(0xFFFFFFFF);
+  // Core palette
+  static const Color primary = Color(0xFF3A2C27);
+  static const Color white = Color(0xFFFFFFFF);
+  static const Color neutralGray = Color(0xFF9D9D9D);
+
+  // Category
   static const Color categoryUnselectedBackground = Color(0xFFF1F1F1);
-  static const Color categoryUnselectedIcon = Color(0xFF9D9D9D);
-  static const Color categoryUnselectedText = Color(0xFF9D9D9D);
-  static const Color categorySelectedText = Color(0xFF3A2C27);
-  static const Color carouselIndicatorActive = Color(0xFFFFFFFF);
+
+  // Components
   static const Color carouselIndicatorInactive = Color(0x66FFFFFF);
   static const Color featureShowAll = Color(0xFF9B9B9B);
   static const Color featureTitle = Color(0xFF1D1F22);
@@ -33,7 +34,6 @@ class CustomColors {
   static const Color productDivider = Color(0xFFF3F3F6);
   static const Color productSizeChipBackground = Color(0xFFF4F4F6);
   static const Color productSizeChipSelectedBackground = Color(0xFF515151);
-  static const Color productSizeChipSelectedText = Color(0xFFFFFFFF);
   static const Color productSizeChipUnselectedText = Color(0xFFC5C5C5);
   static const Color productAddToCartBackground = Color(0xFF343434);
   static const Color productColorPeach = Color(0xFFE7C0A7);

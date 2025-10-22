@@ -44,8 +44,8 @@ class CategoriesSection extends StatelessWidget {
                       fontSize: Dimens.d10,
                       fontWeight: FontWeight.w500,
                       color: isSelected
-                          ? CustomColors.categorySelectedText
-                          : CustomColors.categoryUnselectedText,
+                          ? CustomColors.primary
+                          : CustomColors.neutralGray,
                       letterSpacing: 0.06,
                     ),
                   ),

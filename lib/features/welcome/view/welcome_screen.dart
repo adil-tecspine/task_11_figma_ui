@@ -1,6 +1,8 @@
 import 'dart:ui';
 
+import 'package:base_project_flutter_getx/common/routes/route_names.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../../../common/utils/dimens.dart';
 import '../../../common/utils/string_path.dart';
@@ -50,7 +52,7 @@ class WelcomeScreen extends StatelessWidget {
   }
 
   void _handleGetStarted() {
-    // TODO: Wire navigation flow when destination screen is available.
+    Get.toNamed(RouteNames.homeScreen);
   }
 }
 

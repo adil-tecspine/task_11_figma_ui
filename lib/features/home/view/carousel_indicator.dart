@@ -25,7 +25,7 @@ class CarouselIndicator extends StatelessWidget {
           height: Dimens.d6,
           decoration: BoxDecoration(
             color: isActive
-                ? CustomColors.carouselIndicatorActive
+                ? CustomColors.white
                 : CustomColors.carouselIndicatorInactive,
             borderRadius: BorderRadius.circular(Dimens.d6),
           ),

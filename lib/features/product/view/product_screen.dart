@@ -128,7 +128,9 @@ class ProductScreen extends StatelessWidget {
 
   Widget _buildBackButton() {
     return CircularIconButton(
-      onTap: () {},
+      onTap: () {
+        Get.back();
+      },
       icon: const Icon(
         Icons.arrow_back_ios_new,
         color: Color(0xFF3A4B6F),
@@ -457,7 +459,7 @@ class _SizeChip extends StatelessWidget {
         ? CustomColors.productSizeChipSelectedBackground
         : CustomColors.productSizeChipBackground;
     final Color textColor = isSelected
-        ? CustomColors.productSizeChipSelectedText
+        ? CustomColors.white
         : CustomColors.productSizeChipUnselectedText;
 
     return GestureDetector(

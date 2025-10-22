@@ -1,3 +1,4 @@
+import 'package:base_project_flutter_getx/common/routes/route_names.dart';
 import 'package:base_project_flutter_getx/common/utils/dimens.dart';
 import 'package:base_project_flutter_getx/common/utils/string_path.dart';
 import 'package:base_project_flutter_getx/common/utils/string_resources.dart';
@@ -94,9 +95,10 @@ class HomeScreen extends StatelessWidget {
                     onPageChanged: controller.updateCarouselIndex,
                   ),
                   const SizedBox(height: Dimens.d24),
-                  const SectionHeader(
+                  SectionHeader(
                     title: StringsResource.strFeatureProducts,
                     actionLabel: StringsResource.strShowAll,
+                    onActionTap: () => Get.toNamed(RouteNames.productScreen),
                   ),
                   const SizedBox(height: Dimens.d16),
                   SizedBox(
@@ -140,9 +142,10 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: Dimens.d24),
-                  const SectionHeader(
+                  SectionHeader(
                     title: StringsResource.strTopCollection,
                     actionLabel: StringsResource.strShowAll,
+                    onActionTap: () => Get.toNamed(RouteNames.collectionScreen),
                   ),
                   const SizedBox(height: Dimens.d16),
                   const TopCollectionBanner(),

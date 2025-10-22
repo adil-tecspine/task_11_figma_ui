@@ -19,10 +19,10 @@ class CategoryIcon extends StatelessWidget {
       return Container(
         padding: const EdgeInsets.all(Dimens.d4),
         decoration: BoxDecoration(
-          color: CustomColors.categorySelectedBorder,
+          color: CustomColors.white,
           shape: BoxShape.circle,
           border: Border.all(
-            color: CustomColors.categorySelectedPrimary,
+            color: CustomColors.primary,
             width: Dimens.d1,
           ),
         ),
@@ -30,7 +30,7 @@ class CategoryIcon extends StatelessWidget {
           height: Dimens.d50,
           width: Dimens.d50,
           decoration: const BoxDecoration(
-            color: CustomColors.categorySelectedInner,
+            color: CustomColors.primary,
             shape: BoxShape.circle,
           ),
           child: Center(
@@ -63,7 +63,7 @@ class CategoryIcon extends StatelessWidget {
             height: Dimens.d24,
             width: Dimens.d24,
             colorFilter: const ColorFilter.mode(
-              CustomColors.categoryUnselectedIcon,
+              CustomColors.neutralGray,
               BlendMode.srcIn,
             ),
           ),
