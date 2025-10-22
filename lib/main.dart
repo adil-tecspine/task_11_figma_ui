@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 
 import 'common/dependency_initializer/auth_shared_binding_initializer.dart';
@@ -13,6 +14,7 @@ All rights are reserved for this project.
 void main() {
   // Initialize shared dependencies as soon as the app starts
   WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
   DependencyInitializer.init();
   runApp(const MyApp());
 }
